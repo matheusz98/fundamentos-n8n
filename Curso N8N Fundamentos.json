@@ -1,0 +1,1771 @@
+{
+    "updatedAt": "2025-11-11T16:42:04.746Z",
+    "createdAt": "2025-11-10T20:04:09.625Z",
+    "id": "MdnjJse9DZfxfv9i",
+    "name": "Curso N8N Fundamentos",
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+        {
+            "parameters": {
+                "outputFieldName": "dataAtual",
+                "options": {
+                    "timezone": "America/Sao_Paulo"
+                }
+            },
+            "type": "n8n-nodes-base.dateTime",
+            "typeVersion": 2,
+            "position": [
+                208,
+                0
+            ],
+            "id": "6b5bc3c6-bb74-47ca-a7de-7f78cb4e8044",
+            "name": "Data atual"
+        },
+        {
+            "parameters": {
+                "operation": "addToDate",
+                "magnitude": "={{ $json.dataAtual }}",
+                "outputFieldName": "novaData",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.dateTime",
+            "typeVersion": 2,
+            "position": [
+                416,
+                0
+            ],
+            "id": "52b45bc0-244c-430b-afb6-4685e0b4f540",
+            "name": "Adicionar data"
+        },
+        {
+            "parameters": {
+                "operation": "extractDate",
+                "date": "={{ $json.novaData }}",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.dateTime",
+            "typeVersion": 2,
+            "position": [
+                624,
+                0
+            ],
+            "id": "fbcadedc-c288-420e-9bba-f814309e5d68",
+            "name": "Extrair parte de uma data"
+        },
+        {
+            "parameters": {
+                "operation": "formatDate",
+                "date": "={{ $('Adicionar data').item.json.novaData }}",
+                "format": "custom",
+                "customFormat": "dd-MM-yyyy",
+                "outputFieldName": "dataFormatada",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.dateTime",
+            "typeVersion": 2,
+            "position": [
+                832,
+                0
+            ],
+            "id": "de8a4765-2f17-4fc0-90fa-b7c91dbe6402",
+            "name": "Formatar data"
+        },
+        {
+            "parameters": {
+                "operation": "getTimeBetweenDates",
+                "startDate": "={{ $('Data atual').item.json.dataAtual }}",
+                "endDate": "={{ $('Adicionar data').item.json.novaData }}",
+                "units": [
+                    "second"
+                ],
+                "outputFieldName": "tempoPassado",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.dateTime",
+            "typeVersion": 2,
+            "position": [
+                1040,
+                0
+            ],
+            "id": "a34f0c19-e954-4c23-a743-ed5b254dabe8",
+            "name": "Hora entre datas"
+        },
+        {
+            "parameters": {
+                "content": "## Trabalhando com datas (Date & Time)",
+                "height": 400,
+                "width": 1504
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -48,
+                -144
+            ],
+            "typeVersion": 1,
+            "id": "2c378c29-823a-4714-b4e3-92679e586484",
+            "name": "Sticky Note"
+        },
+        {
+            "parameters": {
+                "operation": "roundDate",
+                "date": "={{ $('Adicionar data').item.json.novaData }}",
+                "mode": "roundUp",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.dateTime",
+            "typeVersion": 2,
+            "position": [
+                1216,
+                0
+            ],
+            "id": "845f1489-e059-45fe-8069-c35c79cd107d",
+            "name": "Arredondar data"
+        },
+        {
+            "parameters": {
+                "url": "https://api.themoviedb.org/3/discover/movie",
+                "sendQuery": true,
+                "queryParameters": {
+                    "parameters": [
+                        {
+                            "name": "language",
+                            "value": "pt-BR"
+                        },
+                        {
+                            "name": "page",
+                            "value": "2"
+                        }
+                    ]
+                },
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Authorization",
+                            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzYWM1OWExMmY3NzMyMjJhMGYwZTNiZjY2NTYwZmM1NiIsIm5iZiI6MTYyMjk2MTY1NC42NDMwMDAxLCJzdWIiOiI2MGJjNmRmNjBiYzUyOTAwNmYyMzZkNzciLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.mxSOc9GUqGQp0xYB51Fmzyubum3A8bW2Jv0aKMI7NMo"
+                        },
+                        {
+                            "name": "accept",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                32,
+                528
+            ],
+            "id": "2e7b68d5-d92f-4625-bbcc-d2f7b93eea01",
+            "name": "Requisição HTTP"
+        },
+        {
+            "parameters": {
+                "url": "https://api.themoviedb.org/3/discover/movie?include_adult=false&include_video=false&language=en-US&page=1&sort_by=popularity.desc",
+                "authentication": "genericCredentialType",
+                "genericAuthType": "httpHeaderAuth",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                304,
+                528
+            ],
+            "id": "569d921a-0c12-4f40-ac6c-7357ea6cb6f6",
+            "name": "Configurar credencial",
+            "credentials": {
+                "httpHeaderAuth": {
+                    "id": "lHQnjjOqQIC7DCN3",
+                    "name": "Header Auth account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "url": "https://reqres.in/api/users",
+                "sendQuery": true,
+                "queryParameters": {
+                    "parameters": [
+                        {
+                            "name": "page",
+                            "value": "2"
+                        },
+                        {
+                            "name": "per_page",
+                            "value": "4"
+                        }
+                    ]
+                },
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "x-api-key",
+                            "value": "reqres-free-v1"
+                        }
+                    ]
+                },
+                "options": {
+                    "pagination": {}
+                }
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                560,
+                528
+            ],
+            "id": "0f31c5f2-72ff-4871-814b-1e970e48bd14",
+            "name": "Consulta de API paginada"
+        },
+        {
+            "parameters": {
+                "fieldToSplitOut": "data",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.splitOut",
+            "typeVersion": 1,
+            "position": [
+                768,
+                528
+            ],
+            "id": "5ba99bd7-f3ec-47ad-b9a9-a557f86d423b",
+            "name": "Dividir itens"
+        },
+        {
+            "parameters": {
+                "multipleMethods": true,
+                "httpMethod": [
+                    "GET",
+                    "POST",
+                    "PUT",
+                    "DELETE"
+                ],
+                "path": "teste",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2.1,
+            "position": [
+                32,
+                816
+            ],
+            "id": "2da50458-9e8f-49ac-9a99-701fc1a022d4",
+            "name": "Webhook",
+            "webhookId": "3e27948a-757a-4650-8917-f13ba1a5e24b"
+        },
+        {
+            "parameters": {
+                "url": "https://dummyjson.com/products",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                304,
+                736
+            ],
+            "id": "8e256f2f-4b3c-45db-bf7b-5f8a0acfeed4",
+            "name": "Obter dados"
+        },
+        {
+            "parameters": {
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                544,
+                896
+            ],
+            "id": "b1ca0120-c096-4f46-a36e-dfc46ac939ec",
+            "name": "Receber campos do webhook"
+        },
+        {
+            "parameters": {
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                544,
+                736
+            ],
+            "id": "36b5b9bc-d6de-4454-8af1-7750fff80d4f",
+            "name": "Receber campos do get"
+        },
+        {
+            "parameters": {
+                "path": "usuarios",
+                "responseMode": "responseNode",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2.1,
+            "position": [
+                32,
+                1152
+            ],
+            "id": "482a02b2-a493-4933-b7df-c783d36d7d4a",
+            "name": "Listar usuários",
+            "webhookId": "b715bad1-664d-4fa1-819c-ef2179e8052a"
+        },
+        {
+            "parameters": {
+                "respondWith": "json",
+                "responseBody": "={{ $json.users[0] }}",
+                "options": {
+                    "responseCode": 200
+                }
+            },
+            "type": "n8n-nodes-base.respondToWebhook",
+            "typeVersion": 1.4,
+            "position": [
+                528,
+                1152
+            ],
+            "id": "bbfd35c9-d69c-4439-8796-2535ca74e361",
+            "name": "Resposta ao webhook"
+        },
+        {
+            "parameters": {
+                "url": "https://dummyjson.com/users",
+                "sendQuery": true,
+                "queryParameters": {
+                    "parameters": [
+                        {
+                            "name": "limit",
+                            "value": "5"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                288,
+                1152
+            ],
+            "id": "0fa6ae01-e7e8-4018-991f-96805683c716",
+            "name": "Obter Usuários"
+        },
+        {
+            "parameters": {
+                "formTitle": "Cadastro de Usuário",
+                "formDescription": "Preencha os campos com suas informações",
+                "formFields": {
+                    "values": [
+                        {
+                            "fieldLabel": "Qual seu nome?",
+                            "placeholder": "Nome completo",
+                            "requiredField": true
+                        },
+                        {
+                            "fieldLabel": "E-mail",
+                            "fieldType": "email",
+                            "placeholder": "Seu endereço de e-mail",
+                            "requiredField": true
+                        }
+                    ]
+                },
+                "options": {
+                    "respondWithOptions": {
+                        "values": {
+                            "formSubmittedText": "Obrigado pelo cadastro! Aguarda o contato no seu e-mail."
+                        }
+                    }
+                }
+            },
+            "type": "n8n-nodes-base.formTrigger",
+            "typeVersion": 2.3,
+            "position": [
+                32,
+                1440
+            ],
+            "id": "3fa46ac0-4b62-4910-84a2-a96f2363b075",
+            "name": "Form de Gatilho",
+            "webhookId": "40daf8ea-cb9b-4676-a093-f6ac8e6f3ff7"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "f7423a95-e3d2-44ba-8838-25c61598eb51",
+                            "name": "nome",
+                            "value": "={{ $json['Qual seu nome?'] }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "66df67e2-7c5f-4fb3-9a16-bc8f7f249ba5",
+                            "name": "e-mail",
+                            "value": "={{ $json['E-mail'] }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                272,
+                1440
+            ],
+            "id": "e9e4544b-dc06-429c-8f45-866dc294af39",
+            "name": "Obter as informações do formulário"
+        },
+        {
+            "parameters": {
+                "content": "## HTTP e Webhooks",
+                "height": 1200,
+                "width": 1056,
+                "color": 4
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -32,
+                432
+            ],
+            "typeVersion": 1,
+            "id": "f846bc88-15b3-459d-a670-18cb7e16ecd5",
+            "name": "Sticky Note1"
+        },
+        {
+            "parameters": {
+                "path": "fef4426a-724b-4664-b5fb-733fa13e7963",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2.1,
+            "position": [
+                96,
+                1904
+            ],
+            "id": "55014211-88d0-4e01-b15d-9352420d9a35",
+            "name": "Chamar a API de filme",
+            "webhookId": "fef4426a-724b-4664-b5fb-733fa13e7963"
+        },
+        {
+            "parameters": {
+                "url": "https://api.themoviedb.org/3/discover/movie",
+                "sendQuery": true,
+                "queryParameters": {
+                    "parameters": [
+                        {
+                            "name": "page",
+                            "value": "1"
+                        }
+                    ]
+                },
+                "sendHeaders": true,
+                "headerParameters": {
+                    "parameters": [
+                        {
+                            "name": "Authorization",
+                            "value": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzYWM1OWExMmY3NzMyMjJhMGYwZTNiZjY2NTYwZmM1NiIsIm5iZiI6MTYyMjk2MTY1NC42NDMwMDAxLCJzdWIiOiI2MGJjNmRmNjBiYzUyOTAwNmYyMzZkNzciLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.mxSOc9GUqGQp0xYB51Fmzyubum3A8bW2Jv0aKMI7NMo"
+                        },
+                        {
+                            "name": "accept",
+                            "value": "application/json"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                320,
+                1904
+            ],
+            "id": "f5c49929-588b-4578-8bda-41e8d4264166",
+            "name": "Obtendo os filmes"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "95f82b79-f636-4d64-a48c-b4d595b63155",
+                            "name": "titulo",
+                            "value": "={{ $json.title }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "84315bd5-1e7e-4eaa-912f-f96048c8d49a",
+                            "name": "descricao",
+                            "value": "={{ $json.overview }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "265dc1fb-43ce-42b1-a458-ca7099fe295e",
+                            "name": "lancamento",
+                            "value": "={{ $json.release_date }}",
+                            "type": "string"
+                        },
+                        {
+                            "id": "49cd8d39-5dd1-4bfd-95b2-ec10e11ec705",
+                            "name": "nota",
+                            "value": "={{ $json.vote_average }}",
+                            "type": "number"
+                        },
+                        {
+                            "id": "01a004a1-c5a8-4ef5-9ce3-1b678eda6a65",
+                            "name": "idioma",
+                            "value": "={{ $json.original_language }}",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                752,
+                1904
+            ],
+            "id": "22d0efff-7364-4c96-86d4-5d6b37ee9cdf",
+            "name": "Separando os campos"
+        },
+        {
+            "parameters": {
+                "fieldToSplitOut": "results",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.splitOut",
+            "typeVersion": 1,
+            "position": [
+                528,
+                1904
+            ],
+            "id": "5d9a8802-64ba-40f0-bac3-c5bcac224d13",
+            "name": "Listar filmes separadamente"
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 2
+                    },
+                    "conditions": [
+                        {
+                            "id": "b52933bf-f5df-4ed4-95ce-5141a6b3a0d3",
+                            "leftValue": "={{ $json.nota }}",
+                            "rightValue": 6,
+                            "operator": {
+                                "type": "number",
+                                "operation": "gt"
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2.2,
+            "position": [
+                1168,
+                1904
+            ],
+            "id": "36afe6fe-eacd-4792-a13e-40ae5a9fd975",
+            "name": "A média de votos é maior que 6?"
+        },
+        {
+            "parameters": {
+                "fieldsToAggregate": {
+                    "fieldToAggregate": [
+                        {
+                            "fieldToAggregate": "titulo"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.aggregate",
+            "typeVersion": 1,
+            "position": [
+                1456,
+                1808
+            ],
+            "id": "1b0328c1-6f7e-459e-a0f2-a413b8961f2c",
+            "name": "Filmes com nota maior que 6"
+        },
+        {
+            "parameters": {
+                "fieldsToAggregate": {
+                    "fieldToAggregate": [
+                        {
+                            "fieldToAggregate": "titulo"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.aggregate",
+            "typeVersion": 1,
+            "position": [
+                1456,
+                2048
+            ],
+            "id": "ef131f87-70e1-41c2-9139-d104d090e0e3",
+            "name": "Filmes com nota inferior a 6"
+        },
+        {
+            "parameters": {
+                "rules": {
+                    "values": [
+                        {
+                            "conditions": {
+                                "options": {
+                                    "caseSensitive": true,
+                                    "leftValue": "",
+                                    "typeValidation": "strict",
+                                    "version": 2
+                                },
+                                "conditions": [
+                                    {
+                                        "leftValue": "={{ $json.idioma }}",
+                                        "rightValue": "en",
+                                        "operator": {
+                                            "type": "string",
+                                            "operation": "equals"
+                                        },
+                                        "id": "54d15572-b09c-47ff-8bbf-68d52249c129"
+                                    }
+                                ],
+                                "combinator": "and"
+                            },
+                            "renameOutput": true,
+                            "outputKey": "Inglês"
+                        },
+                        {
+                            "conditions": {
+                                "options": {
+                                    "caseSensitive": true,
+                                    "leftValue": "",
+                                    "typeValidation": "strict",
+                                    "version": 2
+                                },
+                                "conditions": [
+                                    {
+                                        "id": "49430f1c-9250-4273-976e-8a29ac1f926f",
+                                        "leftValue": "={{ $json.idioma }}",
+                                        "rightValue": "fr",
+                                        "operator": {
+                                            "type": "string",
+                                            "operation": "equals",
+                                            "name": "filter.operator.equals"
+                                        }
+                                    }
+                                ],
+                                "combinator": "and"
+                            },
+                            "renameOutput": true,
+                            "outputKey": "Francês"
+                        },
+                        {
+                            "conditions": {
+                                "options": {
+                                    "caseSensitive": true,
+                                    "leftValue": "",
+                                    "typeValidation": "strict",
+                                    "version": 2
+                                },
+                                "conditions": [
+                                    {
+                                        "id": "19a8f031-73c4-466d-8f30-082287412b0a",
+                                        "leftValue": "={{ $json.idioma }}",
+                                        "rightValue": "ja",
+                                        "operator": {
+                                            "type": "string",
+                                            "operation": "equals",
+                                            "name": "filter.operator.equals"
+                                        }
+                                    }
+                                ],
+                                "combinator": "and"
+                            },
+                            "renameOutput": true,
+                            "outputKey": "Japonês"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.switch",
+            "typeVersion": 3.3,
+            "position": [
+                960,
+                2400
+            ],
+            "id": "e4bedefd-16c8-455c-aa95-eb6616735f7e",
+            "name": "Separar por idioma"
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.wait",
+            "typeVersion": 1.1,
+            "position": [
+                1232,
+                2256
+            ],
+            "id": "c33c20d9-cfeb-4e3f-8ddd-ce2062e9f785",
+            "name": "Wait",
+            "webhookId": "c36a85a7-8703-4584-a005-3b60ce1fb7f7"
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.wait",
+            "typeVersion": 1.1,
+            "position": [
+                1232,
+                2416
+            ],
+            "id": "a25bdb96-e98c-4093-9830-d04544e0f543",
+            "name": "Wait1",
+            "webhookId": "8e289c8e-8f08-4272-a205-f36e34d39db7"
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.wait",
+            "typeVersion": 1.1,
+            "position": [
+                1232,
+                2576
+            ],
+            "id": "003be3d1-441b-4385-842a-dabd06877ed7",
+            "name": "Wait2",
+            "webhookId": "9c2738e9-fb52-4873-964f-6f1c44f70e75"
+        },
+        {
+            "parameters": {
+                "authentication": "webhook",
+                "content": "=Filme:  {{ $('Separar por idioma').item.json.titulo }}\n\nNota: {{ $('Separar por idioma').item.json.nota }}\n\nLançamento: {{ $('Separar por idioma').item.json.lancamento }}",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.discord",
+            "typeVersion": 2,
+            "position": [
+                1440,
+                2576
+            ],
+            "id": "96d878ba-9853-4d9f-8df4-2f32a84b9824",
+            "name": "Enviar para o canal \"ja\"",
+            "webhookId": "b47f5437-0e51-4b3b-9b47-618b94d01329",
+            "credentials": {
+                "discordWebhookApi": {
+                    "id": "XM45cwvVcV1AdQi0",
+                    "name": "ja"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "authentication": "webhook",
+                "content": "=Filme:  {{ $('Separar por idioma').item.json.titulo }}\n\nNota: {{ $('Separar por idioma').item.json.nota }}\n\nLançamento: {{ $('Separar por idioma').item.json.lancamento }}",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.discord",
+            "typeVersion": 2,
+            "position": [
+                1440,
+                2416
+            ],
+            "id": "405716c7-2300-42b5-9a0c-6511aae82541",
+            "name": "Enviar para o canal \"fr\"",
+            "webhookId": "38b37c02-c313-4833-9a9f-6132d6d72c2d",
+            "credentials": {
+                "discordWebhookApi": {
+                    "id": "cBRbSurM4D9azprU",
+                    "name": "fr"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "authentication": "webhook",
+                "content": "=Filme: {{ $('Separar por idioma').item.json.titulo }}\n\nNota: {{ $('Separar por idioma').item.json.nota }}\n\nLançamento: {{ $('Separar por idioma').item.json.lancamento }}",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.discord",
+            "typeVersion": 2,
+            "position": [
+                1440,
+                2256
+            ],
+            "id": "09a1e619-1ec6-4e62-a608-b8303b9b5d0e",
+            "name": "Enviar para o canal \"en\"",
+            "webhookId": "08c220a0-ffa0-473b-adf7-c569f853ac07",
+            "credentials": {
+                "discordWebhookApi": {
+                    "id": "Mdho86JCipUSWAGL",
+                    "name": "en"
+                }
+            }
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.manualTrigger",
+            "typeVersion": 1,
+            "position": [
+                64,
+                2768
+            ],
+            "id": "2b12fef6-4479-4d17-918c-031b495df0bb",
+            "name": "When clicking ‘Execute workflow’"
+        },
+        {
+            "parameters": {
+                "operation": "getAll",
+                "tableId": "servicos",
+                "returnAll": true
+            },
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                352,
+                2560
+            ],
+            "id": "f4f869e1-f4d7-4c6b-8c57-90cfec4af8c2",
+            "name": "Obter todos serviços",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "1eGDGTOzdJsIEVkU",
+                    "name": "Curso Automakers"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "operation": "getAll",
+                "tableId": "pedidos",
+                "returnAll": true
+            },
+            "type": "n8n-nodes-base.supabase",
+            "typeVersion": 1,
+            "position": [
+                352,
+                2912
+            ],
+            "id": "bfe41d69-09da-424b-9e81-4d4341ddb731",
+            "name": "Obter todos pedidos",
+            "credentials": {
+                "supabaseApi": {
+                    "id": "1eGDGTOzdJsIEVkU",
+                    "name": "Curso Automakers"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "mode": "combine",
+                "advanced": true,
+                "mergeByFields": {
+                    "values": [
+                        {
+                            "field1": "id",
+                            "field2": "servicopublico_id"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.merge",
+            "typeVersion": 3.2,
+            "position": [
+                656,
+                2768
+            ],
+            "id": "1798877d-a53b-43c7-ac7a-6f996f90891f",
+            "name": "Combinar dados das tabelas"
+        },
+        {
+            "parameters": {
+                "content": "## Controle de Fluxo",
+                "height": 1328,
+                "width": 1712,
+                "color": 7
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -32,
+                1776
+            ],
+            "typeVersion": 1,
+            "id": "6b749c53-0cc7-4387-a9ba-f1dad47bfd44",
+            "name": "Sticky Note2"
+        },
+        {
+            "parameters": {
+                "jsCode": "return [\n  {\n    id: 1,\n    nome: \"Smartphone X Pro\",\n    categoria: \"Eletrônicos\",\n    preco: 3999.5,\n  },\n  {\n    id: 2,\n    nome: \"Camiseta Algodão Premium\",\n    categoria: \"Vestuário\",\n    preco: 89.9,\n  },\n  {\n    id: 3,\n    nome: \"Livro: A Jornada do Desenvolvedor\",\n    categoria: \"Livros\",\n    preco: 55.0,\n  },\n  {\n    id: 4,\n    nome: \"Cadeira Ergonômica Office\",\n    categoria: \"Móveis\",\n    preco: 750.0,\n  },\n  {\n    id: 5,\n    nome: \"Fones de Ouvido Sem Fio\",\n    categoria: \"Eletrônicos\",\n    preco: 450.99,\n  },\n];\n"
+            },
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                64,
+                3344
+            ],
+            "id": "11486c16-c551-44b4-8fbb-eb7bc776bcd3",
+            "name": "JSON de dados mockados"
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 2
+                    },
+                    "conditions": [
+                        {
+                            "id": "96147099-e99c-4bde-a6f4-ebdc5d24a1d7",
+                            "leftValue": "={{ $json.categoria }}",
+                            "rightValue": "Eletrônicos",
+                            "operator": {
+                                "type": "string",
+                                "operation": "equals",
+                                "name": "filter.operator.equals"
+                            }
+                        },
+                        {
+                            "id": "aa9c1ce7-4e5a-4414-986a-7d27e4205089",
+                            "leftValue": "={{ $json.preco }}",
+                            "rightValue": 1000,
+                            "operator": {
+                                "type": "number",
+                                "operation": "lt"
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.filter",
+            "typeVersion": 2.2,
+            "position": [
+                272,
+                3344
+            ],
+            "id": "7af61222-6cf2-4526-acef-79339e3e46ee",
+            "name": "Filtrar produtos"
+        },
+        {
+            "parameters": {
+                "jsCode": "return[\n  {\"id\": 1, \"nome\": \"Smartphone Samsung\", \"preco\": 1800, \"categoria\": \"tecnologia\"},\n  {\"id\": 2, \"nome\": \"Boneca Barbie\", \"preco\": 150, \"categoria\": \"brinquedo\"},\n  {\"id\": 3, \"nome\": \"Mesa de Jantar\", \"preco\": 800, \"categoria\": \"móveis\"},\n  {\"id\": 4, \"nome\": \"Tênis Nike\", \"preco\": 400, \"categoria\": \"calçados\"},\n  {\"id\": 5, \"nome\": \"Notebook Dell\", \"preco\": 3500, \"categoria\": \"tecnologia\"},\n  {\"id\": 6, \"nome\": \"Camiseta Polo\", \"preco\": 80, \"categoria\": \"roupas\"},\n  {\"id\": 7, \"nome\": \"Panela de Pressão\", \"preco\": 120, \"categoria\": \"cozinha\"},\n  {\"id\": 8, \"nome\": \"Bicicleta Mountain Bike\", \"preco\": 1200, \"categoria\": \"esportes\"},\n  {\"id\": 9, \"nome\": \"Lego Technic\", \"preco\": 350, \"categoria\": \"brinquedo\"},\n  {\"id\": 10, \"nome\": \"Sofá 3 Lugares\", \"preco\": 1500, \"categoria\": \"móveis\"},\n  {\"id\": 11, \"nome\": \"Headphone Bluetooth\", \"preco\": 250, \"categoria\": \"tecnologia\"},\n  {\"id\": 12, \"nome\": \"Jeans Masculino\", \"preco\": 120, \"categoria\": \"roupas\"},\n  {\"id\": 13, \"nome\": \"Air Fryer\", \"preco\": 300, \"categoria\": \"cozinha\"},\n  {\"id\": 14, \"nome\": \"Bola de Futebol\", \"preco\": 60, \"categoria\": \"esportes\"},\n  {\"id\": 15, \"nome\": \"Tablet iPad\", \"preco\": 2200, \"categoria\": \"tecnologia\"},\n  {\"id\": 16, \"nome\": \"Carrinho Hot Wheels\", \"preco\": 25, \"categoria\": \"brinquedo\"},\n  {\"id\": 17, \"nome\": \"Guarda-Roupa\", \"preco\": 900, \"categoria\": \"móveis\"},\n  {\"id\": 18, \"nome\": \"Tênis Adidas\", \"preco\": 350, \"categoria\": \"calçados\"},\n  {\"id\": 19, \"nome\": \"Vestido Floral\", \"preco\": 90, \"categoria\": \"roupas\"},\n  {\"id\": 20, \"nome\": \"Liquidificador\", \"preco\": 180, \"categoria\": \"cozinha\"},\n  {\"id\": 21, \"nome\": \"Smartwatch\", \"preco\": 800, \"categoria\": \"tecnologia\"},\n  {\"id\": 22, \"nome\": \"Quebra-Cabeça 1000 peças\", \"preco\": 45, \"categoria\": \"brinquedo\"},\n  {\"id\": 23, \"nome\": \"Halteres 10kg\", \"preco\": 200, \"categoria\": \"esportes\"},\n  {\"id\": 24, \"nome\": \"Cama Box Queen\", \"preco\": 1800, \"categoria\": \"móveis\"},\n  {\"id\": 25, \"nome\": \"Sandália Havaianas\", \"preco\": 35, \"categoria\": \"calçados\"},\n  {\"id\": 26, \"nome\": \"Blusa de Frio\", \"preco\": 110, \"categoria\": \"roupas\"},\n  {\"id\": 27, \"nome\": \"Microondas\", \"preco\": 450, \"categoria\": \"cozinha\"},\n  {\"id\": 28, \"nome\": \"Drone com Câmera\", \"preco\": 1500, \"categoria\": \"tecnologia\"},\n  {\"id\": 29, \"nome\": \"Patins Inline\", \"preco\": 280, \"categoria\": \"esportes\"},\n  {\"id\": 30, \"nome\": \"Pelúcia Urso\", \"preco\": 80, \"categoria\": \"brinquedo\"}\n]"
+            },
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                64,
+                3600
+            ],
+            "id": "c4e43ca5-9d3b-48a7-b7b7-42cc8869ce20",
+            "name": "Produtos para ordenar"
+        },
+        {
+            "parameters": {
+                "sortFieldsUi": {
+                    "sortField": [
+                        {
+                            "fieldName": "preco",
+                            "order": "descending"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.sort",
+            "typeVersion": 1,
+            "position": [
+                272,
+                3600
+            ],
+            "id": "a1bbf3c0-c3fa-4709-8382-9b291de5d5ef",
+            "name": "Ordenar produtos"
+        },
+        {
+            "parameters": {
+                "url": "https://jsonplaceholder.typicode.com/photos",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                64,
+                3856
+            ],
+            "id": "e038e67b-a50c-4aac-9e78-4c8dcc55cd57",
+            "name": "Fotos vindo da API"
+        },
+        {
+            "parameters": {
+                "maxItems": 10
+            },
+            "type": "n8n-nodes-base.limit",
+            "typeVersion": 1,
+            "position": [
+                272,
+                3856
+            ],
+            "id": "349935f8-6b2a-423e-8491-3283d0ba34a7",
+            "name": "Limitando para obter os 10 primeiros"
+        },
+        {
+            "parameters": {
+                "jsCode": "return [\n  {\n    id: 1,\n    nome: \"Smartphone X Pro\",\n    categoria: \"Eletrônicos\",\n    preco: 3999.5,\n  },\n  {\n    id: 2,\n    nome: \"Camiseta Algodão Premium\",\n    categoria: \"Vestuário\",\n    preco: 89.9,\n  },\n  {\n    id: 3,\n    nome: \"Livro: A Jornada do Desenvolvedor\",\n    categoria: \"Livros\",\n    preco: 55.0,\n  },\n  {\n    id: 4,\n    nome: \"Cadeira Ergonômica Office\",\n    categoria: \"Móveis\",\n    preco: 750.0,\n  },\n  {\n    id: 5,\n    nome: \"Fones de Ouvido Sem Fio\",\n    categoria: \"Eletrônicos\",\n    preco: 450.99,\n  },\n];\n"
+            },
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                64,
+                4128
+            ],
+            "id": "b4e6028e-a5d3-4815-ac12-a44d0747e10c",
+            "name": "Mock de produtos"
+        },
+        {
+            "parameters": {
+                "fieldsToAggregate": {
+                    "fieldToAggregate": [
+                        {
+                            "fieldToAggregate": "nome",
+                            "renameField": true,
+                            "outputFieldName": "Nome"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.aggregate",
+            "typeVersion": 1,
+            "position": [
+                272,
+                4128
+            ],
+            "id": "64dbd14a-30da-47e4-9b25-c2b97c5d39cb",
+            "name": "Agregar e juntar todas infos em um campo"
+        },
+        {
+            "parameters": {
+                "jsCode": "return [\n  {\n    id: 1,\n    nome: \"Smartphone X Pro\",\n    categoria: \"Eletrônicos\",\n    preco: 3999.5,\n  },\n  {\n    id: 2,\n    nome: \"Camiseta Algodão Premium\",\n    categoria: \"Vestuário\",\n    preco: 89.9,\n  },\n  {\n    id: 3,\n    nome: \"Livro: A Jornada do Desenvolvedor\",\n    categoria: \"Livros\",\n    preco: 55.0,\n  },\n  {\n    id: 4,\n    nome: \"Cadeira Ergonômica Office\",\n    categoria: \"Móveis\",\n    preco: 750.0,\n  },\n  {\n    id: 5,\n    nome: \"Fones de Ouvido Sem Fio\",\n    categoria: \"Eletrônicos\",\n    preco: 450.99,\n  },\n];\n"
+            },
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                64,
+                4384
+            ],
+            "id": "0d4439cf-07db-48f0-a5f1-358b73c3746b",
+            "name": "Produtos"
+        },
+        {
+            "parameters": {
+                "fieldToSplitOut": "nome, preco",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.splitOut",
+            "typeVersion": 1,
+            "position": [
+                272,
+                4384
+            ],
+            "id": "7b9836b5-c0e8-45ee-9345-49541db0d807",
+            "name": "Separando produtos"
+        },
+        {
+            "parameters": {
+                "url": "https://dummyjson.com/users",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                64,
+                4656
+            ],
+            "id": "5e0ef8c7-7c21-40b3-9068-d6eac1a48dff",
+            "name": "Obter lista de usuários"
+        },
+        {
+            "parameters": {
+                "fieldToSplitOut": "users",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.splitOut",
+            "typeVersion": 1,
+            "position": [
+                272,
+                4656
+            ],
+            "id": "efe7de01-f75e-465a-b755-733e0a23645b",
+            "name": "Separando pessoas retornadas"
+        },
+        {
+            "parameters": {
+                "fieldsToSummarize": {
+                    "values": [
+                        {
+                            "aggregation": "concatenate",
+                            "field": "firstName",
+                            "separateBy": "\n"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.summarize",
+            "typeVersion": 1.1,
+            "position": [
+                480,
+                4656
+            ],
+            "id": "292a5e09-cdcf-4a49-8a2b-ed9a8cc11c27",
+            "name": "Agregando / Sumarizando itens"
+        },
+        {
+            "parameters": {
+                "content": "## Transformação de dados",
+                "height": 1584,
+                "width": 800,
+                "color": 3
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -32,
+                3280
+            ],
+            "typeVersion": 1,
+            "id": "6d02de17-b6d5-4ea3-a085-c8d6c0e07b7b",
+            "name": "Sticky Note3"
+        },
+        {
+            "parameters": {
+                "options": {}
+            },
+            "type": "n8n-nodes-base.convertToFile",
+            "typeVersion": 1.1,
+            "position": [
+                272,
+                5136
+            ],
+            "id": "b2b3c228-0d8c-4037-bd04-2db9ada42180",
+            "name": "Converter para .csv"
+        },
+        {
+            "parameters": {
+                "path": "873731a3-ce3a-4618-8920-5526f0f66170",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2.1,
+            "position": [
+                64,
+                5136
+            ],
+            "id": "a9e4e868-27cc-4bca-8864-3202190cf12c",
+            "name": "Disparar dados do webhook",
+            "webhookId": "873731a3-ce3a-4618-8920-5526f0f66170"
+        },
+        {
+            "parameters": {
+                "options": {}
+            },
+            "type": "n8n-nodes-base.extractFromFile",
+            "typeVersion": 1,
+            "position": [
+                480,
+                5136
+            ],
+            "id": "57003b92-336c-48b2-9758-ed8594e5bd44",
+            "name": "Extrair informações do arquivo"
+        },
+        {
+            "parameters": {
+                "url": "https://dummyjson.com/users",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                64,
+                5424
+            ],
+            "id": "ee3b5637-07fd-46df-b333-1b53fca1288d",
+            "name": "Obter usuários da API"
+        },
+        {
+            "parameters": {
+                "binaryPropertyName": "arquivo",
+                "options": {
+                    "fileName": "arquivo.csv",
+                    "headerRow": true
+                }
+            },
+            "type": "n8n-nodes-base.convertToFile",
+            "typeVersion": 1.1,
+            "position": [
+                272,
+                5424
+            ],
+            "id": "53bf44de-1380-42b2-a74d-588a505a3592",
+            "name": "Gerar .csv"
+        },
+        {
+            "parameters": {
+                "content": "## CSV",
+                "height": 544,
+                "width": 752,
+                "color": 2
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -16,
+                5072
+            ],
+            "typeVersion": 1,
+            "id": "04cd8f72-f0d7-401b-b576-218cad6812a8",
+            "name": "Sticky Note4"
+        },
+        {
+            "parameters": {
+                "url": "https://doogspet.com/wp-content/uploads/freepik_edit-11-1.jpg",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.httpRequest",
+            "typeVersion": 4.3,
+            "position": [
+                64,
+                5760
+            ],
+            "id": "a3cfdbe8-73a9-460f-b319-6430e0a34f01",
+            "name": "Obter imagem"
+        },
+        {
+            "parameters": {
+                "borderColor": "#27B7CD",
+                "options": {
+                    "fileName": "salsicha.png",
+                    "format": "png"
+                }
+            },
+            "type": "n8n-nodes-base.editImage",
+            "typeVersion": 1,
+            "position": [
+                272,
+                5760
+            ],
+            "id": "d59bd1c2-0a08-4cc0-bd99-5312f904a50e",
+            "name": "Aplicar borda"
+        },
+        {
+            "parameters": {
+                "content": "## Edição de imagens",
+                "height": 400,
+                "width": 752,
+                "color": 6
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -16,
+                5664
+            ],
+            "typeVersion": 1,
+            "id": "cf05d35a-dd81-4d36-ba1a-4b4866b8e796",
+            "name": "Sticky Note5"
+        },
+        {
+            "parameters": {
+                "documentId": {
+                    "__rl": true,
+                    "value": "https://docs.google.com/spreadsheets/d/1xAkP6C3U-r41agXquHyEUwJqcYS8ECOJjp_dGRnSqsw/edit?gid=1386834576#gid=1386834576",
+                    "mode": "url"
+                },
+                "sheetName": {
+                    "__rl": true,
+                    "value": 1386834576,
+                    "mode": "list",
+                    "cachedResultName": "Tarefas",
+                    "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xAkP6C3U-r41agXquHyEUwJqcYS8ECOJjp_dGRnSqsw/edit#gid=1386834576"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.googleSheets",
+            "typeVersion": 4.7,
+            "position": [
+                32,
+                6304
+            ],
+            "id": "16ef6da4-b948-4c84-9394-9cc203725a6a",
+            "name": "Get row(s) in sheet",
+            "credentials": {
+                "googleSheetsOAuth2Api": {
+                    "id": "g4tes0vd9BtXhEy9",
+                    "name": "Google Sheets account"
+                }
+            }
+        },
+        {
+            "parameters": {
+                "content": "## Google Sheets",
+                "height": 336,
+                "width": 560,
+                "color": 4
+            },
+            "type": "n8n-nodes-base.stickyNote",
+            "position": [
+                -16,
+                6192
+            ],
+            "typeVersion": 1,
+            "id": "55a8573d-1f9d-4da7-a98c-66582d38ec0f",
+            "name": "Sticky Note6"
+        }
+    ],
+    "connections": {
+        "Data atual": {
+            "main": [
+                [
+                    {
+                        "node": "Adicionar data",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Adicionar data": {
+            "main": [
+                [
+                    {
+                        "node": "Extrair parte de uma data",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Extrair parte de uma data": {
+            "main": [
+                [
+                    {
+                        "node": "Formatar data",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Formatar data": {
+            "main": [
+                [
+                    {
+                        "node": "Hora entre datas",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Hora entre datas": {
+            "main": [
+                [
+                    {
+                        "node": "Arredondar data",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Consulta de API paginada": {
+            "main": [
+                [
+                    {
+                        "node": "Dividir itens",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Webhook": {
+            "main": [
+                [
+                    {
+                        "node": "Obter dados",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Receber campos do webhook",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Obter dados": {
+            "main": [
+                [
+                    {
+                        "node": "Receber campos do get",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Listar usuários": {
+            "main": [
+                [
+                    {
+                        "node": "Obter Usuários",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Obter Usuários": {
+            "main": [
+                [
+                    {
+                        "node": "Resposta ao webhook",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Form de Gatilho": {
+            "main": [
+                [
+                    {
+                        "node": "Obter as informações do formulário",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Chamar a API de filme": {
+            "main": [
+                [
+                    {
+                        "node": "Obtendo os filmes",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Obtendo os filmes": {
+            "main": [
+                [
+                    {
+                        "node": "Listar filmes separadamente",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Listar filmes separadamente": {
+            "main": [
+                [
+                    {
+                        "node": "Separando os campos",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Separando os campos": {
+            "main": [
+                [
+                    {
+                        "node": "A média de votos é maior que 6?",
+                        "type": "main",
+                        "index": 0
+                    },
+                    {
+                        "node": "Separar por idioma",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "A média de votos é maior que 6?": {
+            "main": [
+                [
+                    {
+                        "node": "Filmes com nota maior que 6",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Filmes com nota inferior a 6",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Separar por idioma": {
+            "main": [
+                [
+                    {
+                        "node": "Wait",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Wait1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Wait2",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Wait": {
+            "main": [
+                [
+                    {
+                        "node": "Enviar para o canal \"en\"",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Wait1": {
+            "main": [
+                [
+                    {
+                        "node": "Enviar para o canal \"fr\"",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Wait2": {
+            "main": [
+                [
+                    {
+                        "node": "Enviar para o canal \"ja\"",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "When clicking ‘Execute workflow’": {
+            "main": [
+                [
+                    {
+                        "node": "Obter todos serviços",
+                        "type": "main",
+                        "index": 0
+                    },
+                    {
+                        "node": "Obter todos pedidos",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Obter todos pedidos": {
+            "main": [
+                [
+                    {
+                        "node": "Combinar dados das tabelas",
+                        "type": "main",
+                        "index": 1
+                    }
+                ]
+            ]
+        },
+        "Obter todos serviços": {
+            "main": [
+                [
+                    {
+                        "node": "Combinar dados das tabelas",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "JSON de dados mockados": {
+            "main": [
+                [
+                    {
+                        "node": "Filtrar produtos",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Produtos para ordenar": {
+            "main": [
+                [
+                    {
+                        "node": "Ordenar produtos",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Fotos vindo da API": {
+            "main": [
+                [
+                    {
+                        "node": "Limitando para obter os 10 primeiros",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Mock de produtos": {
+            "main": [
+                [
+                    {
+                        "node": "Agregar e juntar todas infos em um campo",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Produtos": {
+            "main": [
+                [
+                    {
+                        "node": "Separando produtos",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Obter lista de usuários": {
+            "main": [
+                [
+                    {
+                        "node": "Separando pessoas retornadas",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Separando pessoas retornadas": {
+            "main": [
+                [
+                    {
+                        "node": "Agregando / Sumarizando itens",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Disparar dados do webhook": {
+            "main": [
+                [
+                    {
+                        "node": "Converter para .csv",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Converter para .csv": {
+            "main": [
+                [
+                    {
+                        "node": "Extrair informações do arquivo",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Obter usuários da API": {
+            "main": [
+                [
+                    {
+                        "node": "Gerar .csv",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Obter imagem": {
+            "main": [
+                [
+                    {
+                        "node": "Aplicar borda",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        }
+    },
+    "settings": {
+        "executionOrder": "v1"
+    },
+    "staticData": null,
+    "meta": {
+        "templateCredsSetupCompleted": true
+    },
+    "pinData": {},
+    "versionId": "895a6b45-b326-4a45-bba2-c4931b9e620e",
+    "triggerCount": 0,
+    "shared": [
+        {
+            "updatedAt": "2025-11-10T20:04:09.625Z",
+            "createdAt": "2025-11-10T20:04:09.625Z",
+            "role": "workflow:owner",
+            "workflowId": "MdnjJse9DZfxfv9i",
+            "projectId": "0izJ59WzpRxalrm2"
+        }
+    ],
+    "tags": []
+}
